@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border-radius: 20px;
+  margin-top: 50px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+  text-align: center;
+}
+
+h1 {
+  color: #ff4b5c;
+}
+
+/* MUSIC */
+.music-control {
+  margin: 20px 0;
+}
+
+.music-control button {
+  background: #ff4b5c;
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(255,75,92,0.4);
+  transition: transform 0.2s;
+}
+
+.music-control button:hover {
+  transform: scale(1.05);
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+p {
+  line-height: 1.6;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Happy Birthday, My Love ❤️</h1>
+
+  <!-- MUSIC -->
+  <div class="music-control">
+    <button id="musicBtn">▶ Play Music</button>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music/SELAMAT ULANGTAHUN.mp3" type="audio/mp3">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
+  <!-- SLIDER -->
+  <div class="slider">
+    <div class="slide active">
+      <img src="image/cake.jpg">
+    </div>
+    <div class="slide">
+      <img src="image/mylove.jpg">
+    </div>
+  </div>
+
+  <p>
+
+Happy Birthday, my love.
+
+I know these words are coming a little late, and before anything else, I want to say I’m truly sorry from the bottom of my heart. I feel awful for forgetting the exact date of your birthday. That was never because you are unimportant to me — it was a mistake, and I deeply regret it. Please forgive me for that. You deserve to be celebrated on time and with all my attention.
+
+Even though I missed the date, my love for you has never faded for even a second. You are always in my thoughts, in my prayers, and in the little moments of my day. Your presence in my life means more than I can ever put into words. You make my world warmer, brighter, and more meaningful just by being in it.
+
+On your birthday, I want to celebrate you — your kindness, your patience, your strength, and your beautiful heart. I admire the way you care for others, the way you chase your dreams, and the way you make me feel safe just by being myself. Loving you has taught me so much about life, about trust, and about what it truly means to care for someone deeply.
+
+I hope this new year of your life brings you happiness that never ends, dreams that slowly turn into reality, and peace in every step you take. I hope you are surrounded by love, success, and people who appreciate how incredible you are — especially me, because I promise to do better and cherish you more every single day.
+
+Thank you for being patient with me, for loving me, and for choosing me even with my imperfections. I am so grateful to have you in my life. Once again, happy birthday, my love. May this year be kinder, brighter, and more beautiful — just like you.
+
+With all my love, always ❤️
+  </p>
+</div>
+
+<script>
+// SLIDER
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+setInterval(() => {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}, 3000);
+
+// MUSIC CONTROL
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+let isPlaying = false;
+
+btn.addEventListener("click", () => {
+  if (!isPlaying) {
+    music.play();
+    btn.textContent = "⏸ Pause Music";
+  } else {
+    music.pause();
+    btn.textContent = "▶ Play Music";
+  }
+  isPlaying = !isPlaying;
+});
+</script>
+
+</body>
+</html>
